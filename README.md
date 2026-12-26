@@ -107,7 +107,7 @@ Pluto may also process:
 - Staff browser time-zone settings used for scheduling or night mode.
 - Verification data, such as the join time, failed attempts, a personal code and a temporary role.
 - Requests to delete personal data, with the member's ID and the relevant dates.
-- Which of Pluto's posts in channels are about which member, so that they can be deleted on request.
+- Which of Pluto's posts in channels are about which member, so that they can be deleted on request. For some posts from before version 0.1.28, this includes a copy of their text.
 - Names in the list of the latest 15 tasks, such as adding a role to many members.
 - Notes about unfinished actions, such as a role still to be added or a message still to be deleted.
 - Daily totals of messages, joins, leaves and moderation actions, without names.
@@ -338,7 +338,7 @@ Deletion requests and erasure may not remove everything.
 Some information may remain in:
 
 - Messages you wrote in community channels.
-- Pluto's posts that cannot be matched to you or that Pluto is not allowed to delete.
+- Pluto's posts that cannot be matched to you or that Pluto is not allowed to delete, and its notes about them.
 - IDs stored in community settings.
 - References to the member inside other people's messages or staff-written reasons.
 - Root's own systems.
