@@ -2,7 +2,7 @@
 
 **Last updated:** 26 December 2026  
 **Developer:** gonk  
-**Privacy contact:** supportpluto@gmal.com  
+**Privacy contact:** supportpluto@gmail.com  
 **Privacy Policy:** https://github.com/Walz007/pluto-privacy
 
 ---
@@ -32,7 +32,7 @@ This means Root determines the purposes and means of processing personal data, w
 
 Root's contact information and privacy details are available through [Root Support](https://rootapp.gg).
 
-For questions specifically about Pluto, you can contact the developer at **supportpluto@gmal.com**.
+For questions specifically about Pluto, you can contact the developer at **supportpluto@gmail.com**.
 
 **3. What information does Pluto collect?**
 
@@ -228,7 +228,7 @@ Pluto does not currently provide built-in self-service tools for accessing, expo
 
 Members can view their own punishments and counting scores.
 
-For privacy requests relating to data processed by Pluto, contact Root through its support channels. You can also contact the developer at **supportpluto@gmal.com**.
+For privacy requests relating to data processed by Pluto, contact Root through its support channels. You can also contact the developer at **supportpluto@gmail.com**.
 
 **11. Deleting your information**
 
@@ -278,7 +278,7 @@ Automated decisions can sometimes be incorrect.
 
 Pluto does not currently include a built-in appeal or human-review system.
 
-If you believe a moderation action was incorrect, you can submit an appeal directly through the Root app or contact the developer at **supportpluto@gmal.com**.
+If you believe a moderation action was incorrect, you can submit an appeal directly through the Root app or contact the developer at **supportpluto@gmail.com**.
 
 **15. Changes to this Privacy Policy**
 
@@ -295,7 +295,7 @@ This policy describes Pluto version 0.1.25. Older versions may have different pr
 For questions, concerns or privacy requests relating to Pluto:
 
 **Developer:** gonk  
-**Privacy email:** supportpluto@gmal.com  
+**Privacy email:** supportpluto@gmail.com  
 **Privacy Policy:** https://github.com/Walz007/pluto-privacy
 
 For matters relating to Root's own services and data processing, contact [Root Support](https://rootapp.gg).
