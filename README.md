@@ -1,6 +1,6 @@
 **PLUTO PRIVACY POLICY**
 
-**Last updated:** 26 December 2026  
+**Last updated:** 27 December 2026  
 **Developer:** gonk  
 **Privacy contact:** supportpluto@gmail.com  
 **Privacy Policy:** https://github.com/Walz007/pluto-privacy
@@ -66,7 +66,7 @@ Messages can be stored even when they are sent in private channels, such as staf
 
 When a message is deleted, the activity log can also contain up to 500 characters of its text. If staff have chosen a log channel, Pluto can also post a copy there.
 
-If edit logging is enabled, Pluto can also store up to 500 characters of a message before and after an edit. Edit logging is disabled by default.
+If edit logging is enabled, Pluto can also store up to 500 characters of a message before and after an edit, and post a copy in a log channel. Edit logging is disabled by default.
 
 **Moderation information**
 
@@ -77,13 +77,15 @@ Pluto may store:
 - Member and moderator IDs and names.
 - Relevant message content, up to 500 characters per activity log entry.
 - AutoMod matches and rule violations.
+- The number of each warning given by AutoMod.
+- Which messages AutoMod acted on, as message ID, member ID and time, so that no message is counted twice.
 - Spam and anti-raid information.
-- Profile-filter findings, including the name, bio or status text they are about.
+- Profile-filter findings. The activity log contains the name, bio or status text they are about. Apart from that, Pluto keeps only a fingerprint (a SHA-256 hash) of the text, so that the same text is not reported twice.
 - Activity log entries, for example about members joining or leaving, verification, role changes and changed settings.
 
 Relevant message content can be stored even when message logging is disabled, because the activity log records messages that break a rule.
 
-Moderation reasons written by staff may contain additional information entered by those staff members. Reasons given by automatic rules can contain a word or the name of a linked website from a message.
+Moderation reasons written by staff may contain additional information entered by those staff members. Reasons given by automatic rules only say in general what happened, such as "Using a word that isn't allowed", and do not repeat what a member wrote. Automatic reasons from before version 0.1.32 can contain a partly hidden word or the name of a linked website from a message. They are not changed afterwards.
 
 **Image moderation information**
 
@@ -107,14 +109,16 @@ Pluto may also process:
 - Staff browser time-zone settings used for scheduling or night mode.
 - Verification data, such as the join time, failed attempts, a personal code and a temporary role.
 - Requests to delete personal data, with the member's ID and the relevant dates.
-- Which of Pluto's posts in channels are about which member, so that they can be deleted on request. For some posts from before version 0.1.28, this includes a copy of their text.
+- Which of Pluto's posts in channels are about which member, and when the member text in them was written, so that Pluto can delete them on request and remove the text on time. For some posts from before version 0.1.28, this includes a copy of their text for at most 90 days.
 - Names in the list of the latest 15 tasks, such as adding a role to many members.
-- Notes about unfinished actions, such as a role still to be added or a message still to be deleted.
+- Notes about unfinished actions, such as a role still to be added, a message still to be deleted or a punishment still to be carried out.
 - Daily totals of messages, joins, leaves and moderation actions, without names.
+
+Scores, streaks and running games of the minigames stay on the device they are played on. Pluto's server doesn't receive them, and everyone can delete their own there with the “Clear” button.
 
 **4. What information does Pluto not collect?**
 
-Based on the audited Pluto 0.1.31 code, Pluto does not directly collect:
+Based on the audited Pluto 0.1.36 code, Pluto does not directly collect:
 
 - IP addresses.
 - Device or browser information for tracking.
@@ -156,18 +160,20 @@ Retention depends on the type of information and the community's settings.
 |---|---|
 | Ordinary message copies | 7 days after sending by default; configurable from 1 to 30 days |
 | Deleted messages | 7 days after deletion by default; configurable from 1 to 30 days after deletion |
-| Edited message records | As long as the activity log, if edit logging is enabled |
+| Edited message records | As long as the activity log, but at most 90 days after the message was written, if edit logging is enabled |
 | Activity logs | 90 days by default; configurable from 1 to 365 days |
-| Member text and image previews in activity logs | As long as the activity log |
-| Moderation cases | No automatic expiration |
-| Moderation reasons | No automatic expiration, even if they contain a word or the name of a linked website from a message |
+| Member text and image previews in activity logs | As long as the activity log, but at most 90 days after the text was written |
+| Warnings, timeouts, kicks and bans, including activity log entries that record them | Permanently, also after a deletion request |
+| Moderation reasons | Permanently, as part of the warning, timeout, kick or ban |
 | Counting scores | Until cleared or erased |
 | Counted violations | 30 days |
+| Notes on which messages AutoMod acted on | 30 days |
 | Profile-filter findings | Until corrected, the member leaves, or erasure is performed |
 | Verification data | Until the member is verified or leaves, or erasure is performed |
 | List of tasks | The latest 15 tasks |
 | Community settings and stored IDs | No fixed automatic expiration |
 | Messages posted in community channels | Until manually deleted, or until Pluto deletes its posts about a member after a deletion request |
+| Member text in Pluto's posts in community channels | At most 90 days after the text was written |
 | Notes on which posts are about which member | Until the post is deleted |
 | Notes about unfinished actions | Until the action is finished or given up |
 | Deletion requests in each community | 100 days after the deletion |
@@ -177,17 +183,31 @@ Retention depends on the type of information and the community's settings.
 
 Deleted messages use the same setting as ordinary message copies. If message logging is turned off, ordinary message copies are deleted within about a minute.
 
-Pluto keeps at most 60,000 message copies and 200,000 activity log entries per community, so in very active communities the oldest ones may be deleted earlier.
+Pluto keeps at most 60,000 message copies and 200,000 activity log entries per community, so in very active communities the oldest ones may be deleted earlier. This does not apply to entries that record a warning, timeout, kick or ban.
 
-These retention periods describe Pluto's audited 0.1.31 behavior. Older versions may behave differently.
+These retention periods describe Pluto's audited 0.1.36 behavior. Older versions may behave differently.
 
 Root's backup retention periods have not been established by the audit.
+
+**Automatic deletion of member text after 90 days**
+
+Pluto does not keep a copy of what a member wrote for longer than 90 days, no matter what the community's settings are. This covers stored messages, member text and image previews in the activity log, and copies in Pluto's posts in channels, such as log channels. What happened can stay visible without the text.
+
+- If Root does not allow Pluto to change or delete a post, Pluto tries again every hour and informs staff in its health check.
+- Pluto can only do this while it is running in the community.
+- It does not cover member names, the original messages in Root, the reasons of warnings, timeouts, kicks and bans (see section 3), or announcements, scheduled messages and sticky messages that staff publish through Pluto.
+
+**Permanent moderation records**
+
+Warnings, timeouts, kicks and bans are part of a community's moderation history. Pluto keeps them permanently in every community, also after a member leaves or has their data deleted. Pluto does not delete these records or change what they say. It only adds when and why one of them ended.
+
+If an automatic rule punishes a member, the record of the punishment stays. The activity log entry about what the rule found is deleted with the activity log.
 
 **7. Who can access the information?**
 
 **Root**
 
-Root hosts Pluto and its databases and may process information as the data controller and hosting provider. To carry out its actions, Pluto passes information to Root, such as ban reasons, notifications and posts in channels.
+Root hosts Pluto and its databases and may process information as the data controller and hosting provider. To carry out its actions, Pluto passes information to Root, such as general ban reasons, notifications and posts in channels.
 
 **Community staff**
 
@@ -195,7 +215,7 @@ Staff members with any Pluto permission can access the member list, punishments,
 
 Activity log entries and deleted messages from a channel are only shown to staff who can see that channel in Root. The community owner and roles with full control of the community can see all of them.
 
-Punishments with their reasons, and activity log entries that do not belong to a channel, are visible to every staff member with any Pluto permission. An automatic reason can therefore contain a partly hidden word or the name of a linked website from a channel that a staff member cannot see.
+Punishments with their reasons, and activity log entries that do not belong to a channel, are visible to every staff member with any Pluto permission. An automatic reason from before version 0.1.32 can therefore contain a partly hidden word or the name of a linked website from a channel that a staff member cannot see.
 
 Pluto does not currently provide separate read permissions for individual log categories.
 
@@ -239,9 +259,9 @@ Pluto does not sell personal information or use it for advertising or AI trainin
 
 Pluto sends moderation notifications through Root's notification system. It also sends notifications about verification and deletion requests, and staff can choose to be alerted about raids and lockdowns.
 
-By default, moderation notifications include the reason, the length of a timeout or ban, and the name of the automatic rule if there is one. They do not include the full message content or moderator name.
+Notifications can appear on a lock screen. By default, moderation notifications therefore only say what happened, with a short, general reason, such as "spam", and the length of a timeout or ban. They do not include message content, words or links from messages, reasons written by staff, or the moderator's name.
 
-The reason is the one written by staff or given by the automatic rule. An automatic reason can contain the name of a linked website or a partly hidden blacklisted word from the message.
+The general reason depends on the kind of automatic rule, or staff choose it from a fixed list. For a ban, Root receives the same general reason. Members of the community can see the full reason in their own record in Pluto.
 
 Staff may customize notification text, which could include additional information.
 
@@ -257,7 +277,9 @@ Pluto uses security measures that include:
 - Request limits.
 - Automatic cleanup of expired records.
 - Database overwriting for certain expired or erased records.
-- Partly hidden blacklisted words in moderation notifications.
+- Automatic deletion of member text after at most 90 days.
+- General reasons instead of message content in moderation notifications.
+- Protection against the deletion or alteration of moderation records in the database.
 - A secret key, encrypted connections and encrypted storage for the deletion server.
 
 Connections between users and Root use TLS according to Root's published documentation.
@@ -307,11 +329,11 @@ Pluto then deletes:
 
 - Stored copies of your messages.
 - Activity log entries about you, and your name in entries about what you did.
-- Counted violations, profile-filter findings, counting scores and verification data.
+- Counted violations, notes on which messages AutoMod acted on, profile-filter findings, counting scores and verification data.
 - Your name in the list of tasks and in a running lockdown.
 - Pluto's posts about you in channels, such as copies of your deleted messages.
 
-Warnings, timeouts, kicks and bans are kept. The same applies to activity log entries and posts that only record a punishment. If you are a moderator, your name also stays in the punishments you gave or lifted.
+Warnings, timeouts, kicks and bans are kept permanently (see section 6), and warnings given by AutoMod still count afterwards (see section 14). The same applies to activity log entries and posts that only record a punishment. If you are a moderator, your name also stays in the punishments you gave or lifted.
 
 What you do after the deletion is stored as usual.
 
@@ -327,9 +349,9 @@ If you choose every community, your request goes through the deletion server des
 
 **Erasure by administrators**
 
-The community owner and administrators can use member-erasure functionality to remove most stored information associated with a member immediately. This also removes the member's warnings, timeouts, kicks and bans from Pluto.
+The community owner and administrators can use member-erasure functionality to remove most stored information associated with a member immediately. Warnings, timeouts, kicks and bans are kept permanently, like after a deletion request.
 
-It does not delete Pluto's posts in channels, and it is unavailable while an active ban or timeout exists.
+It does not delete Pluto's posts in channels.
 
 **What may remain**
 
@@ -337,6 +359,7 @@ Deletion requests and erasure may not remove everything.
 
 Some information may remain in:
 
+- Records of warnings, timeouts, kicks and bans.
 - Messages you wrote in community channels.
 - Pluto's posts that cannot be matched to you or that Pluto is not allowed to delete, and its notes about them.
 - IDs stored in community settings.
@@ -344,7 +367,7 @@ Some information may remain in:
 - Root's own systems.
 - Root's backups.
 
-Root's documentation states that uninstalling an app deletes the app, its channel and associated data. However, Pluto does not currently perform its own complete uninstall cleanup, and messages posted in other channels may remain.
+Root's documentation states that uninstalling an app deletes the app, its channel and associated data. This includes the community's moderation records in Pluto. However, Pluto does not currently perform its own complete uninstall cleanup, and messages posted in other channels may remain, including member text in them.
 
 The retention period for Root's backups has not been established.
 
@@ -370,6 +393,17 @@ Pluto includes automated moderation features.
 
 Depending on community settings, these features may automatically issue warnings, timeouts, kicks or bans without a moderator manually approving each action.
 
+By default, a message that breaks one or more AutoMod rules leads to one warning. These warnings add up over all rules, and their number decides what happens:
+
+- 1st and 2nd warning: the message is deleted.
+- 3rd warning: the message is deleted, and the member cannot write for 1 hour.
+- 4th and 5th warning: the message is deleted, and the member cannot write for 1 day.
+- 6th warning: the message is deleted, and the member is permanently banned.
+
+Community staff can change these steps, give single rules a punishment of their own, and let warnings given by staff count as well. Pluto notifies members of every warning that AutoMod gives them.
+
+Warnings do not expire, but staff can remove them. A removed warning stays in the record and no longer counts.
+
 Automated decisions can sometimes be incorrect.
 
 Pluto does not currently include a built-in appeal or human-review system.
@@ -382,7 +416,7 @@ This Privacy Policy may be updated when Pluto's features, data processing or pri
 
 Important updates will be announced in Pluto's update logs inside the app, which community staff can see. Every member can read the current version of this policy in Pluto.
 
-This policy describes Pluto version 0.1.31. Older versions may have different privacy and data-retention behavior.
+This policy describes Pluto version 0.1.36. Older versions may have different privacy and data-retention behavior.
 
 **Policy URL:** https://github.com/Walz007/pluto-privacy
 
