@@ -118,7 +118,7 @@ Scores, streaks and running games of the minigames stay on the device they are p
 
 **4. What information does Pluto not collect?**
 
-Based on the audited Pluto 1.0.0 code, Pluto does not directly collect:
+Based on the audited Pluto 1.0.1 code, Pluto does not directly collect:
 
 - IP addresses.
 - Device or browser information for tracking.
@@ -185,7 +185,7 @@ Deleted messages use the same setting as ordinary message copies. If message log
 
 Pluto keeps at most 60,000 message copies and 200,000 activity log entries per community. It also deletes the oldest ones when its database for a community grows beyond about 400 MB. In very active communities, the oldest ones may therefore be deleted earlier. This does not apply to entries that record a warning, timeout, kick or ban.
 
-These retention periods describe Pluto's audited 1.0.0 behavior. Older versions may behave differently.
+These retention periods describe Pluto's audited 1.0.1 behavior. Older versions may behave differently.
 
 Root's backup retention periods have not been established by the audit.
 
@@ -417,7 +417,7 @@ This Privacy Policy may be updated when Pluto's features, data processing or pri
 
 Important updates will be announced in Pluto's update logs inside the app, which community staff can see. Every member can read the current version of this policy in Pluto.
 
-This policy describes Pluto version 1.0.0. Older versions may have different privacy and data-retention behavior.
+This policy describes Pluto version 1.0.1. Older versions may have different privacy and data-retention behavior.
 
 **Policy URL:** https://github.com/Walz007/pluto-privacy
 
