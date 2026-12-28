@@ -1,6 +1,6 @@
 **PLUTO PRIVACY POLICY**
 
-**Last updated:** 27 December 2026  
+**Last updated:** 28 December 2026  
 **Developer:** gonk  
 **Privacy contact:** supportpluto@gmail.com  
 **Privacy Policy:** https://github.com/Walz007/pluto-privacy
@@ -111,14 +111,14 @@ Pluto may also process:
 - Requests to delete personal data, with the member's ID and the relevant dates.
 - Which of Pluto's posts in channels are about which member, and when the member text in them was written, so that Pluto can delete them on request and remove the text on time. For some posts from before version 0.1.28, this includes a copy of their text for at most 90 days.
 - Names in the list of the latest 15 tasks, such as adding a role to many members.
-- Notes about unfinished actions, such as a role still to be added, a message still to be deleted or a punishment still to be carried out.
+- Notes about unfinished actions, such as a new member still to be welcomed or given a verification code, a role still to be added, a message still to be deleted, a punishment still to be carried out, or channel permissions still to be restored after a timeout or lockdown.
 - Daily totals of messages, joins, leaves and moderation actions, without names.
 
 Scores, streaks and running games of the minigames stay on the device they are played on. Pluto's server doesn't receive them, and everyone can delete their own there with the “Clear” button.
 
 **4. What information does Pluto not collect?**
 
-Based on the audited Pluto 0.1.36 code, Pluto does not directly collect:
+Based on the audited Pluto 1.0.0 code, Pluto does not directly collect:
 
 - IP addresses.
 - Device or browser information for tracking.
@@ -174,8 +174,8 @@ Retention depends on the type of information and the community's settings.
 | Community settings and stored IDs | No fixed automatic expiration |
 | Messages posted in community channels | Until manually deleted, or until Pluto deletes its posts about a member after a deletion request |
 | Member text in Pluto's posts in community channels | At most 90 days after the text was written |
-| Notes on which posts are about which member | Until the post is deleted |
-| Notes about unfinished actions | Until the action is finished or given up |
+| Notes on which posts are about which member | Until the post is deleted, or for about 90 days once Pluto can no longer see its channel |
+| Notes about unfinished actions | Until the action is finished or given up; in a channel that Pluto can no longer see, after about 90 days |
 | Deletion requests in each community | 100 days after the deletion |
 | Deletion requests on the deletion server (see section 7) | 90 days after the request; backups up to 30 more days |
 | Note that a member's data was erased | 30 days, so that older messages are not stored again |
@@ -183,9 +183,9 @@ Retention depends on the type of information and the community's settings.
 
 Deleted messages use the same setting as ordinary message copies. If message logging is turned off, ordinary message copies are deleted within about a minute.
 
-Pluto keeps at most 60,000 message copies and 200,000 activity log entries per community, so in very active communities the oldest ones may be deleted earlier. This does not apply to entries that record a warning, timeout, kick or ban.
+Pluto keeps at most 60,000 message copies and 200,000 activity log entries per community. It also deletes the oldest ones when its database for a community grows beyond about 400 MB. In very active communities, the oldest ones may therefore be deleted earlier. This does not apply to entries that record a warning, timeout, kick or ban.
 
-These retention periods describe Pluto's audited 0.1.36 behavior. Older versions may behave differently.
+These retention periods describe Pluto's audited 1.0.0 behavior. Older versions may behave differently.
 
 Root's backup retention periods have not been established by the audit.
 
@@ -194,6 +194,7 @@ Root's backup retention periods have not been established by the audit.
 Pluto does not keep a copy of what a member wrote for longer than 90 days, no matter what the community's settings are. This covers stored messages, member text and image previews in the activity log, and copies in Pluto's posts in channels, such as log channels. What happened can stay visible without the text.
 
 - If Root does not allow Pluto to change or delete a post, Pluto tries again every hour and informs staff in its health check.
+- If Pluto can no longer see a channel, it removes the text from its posts there as soon as it can see the channel again. After about 90 days, it no longer waits for that.
 - Pluto can only do this while it is running in the community.
 - It does not cover member names, the original messages in Root, the reasons of warnings, timeouts, kicks and bans (see section 3), or announcements, scheduled messages and sticky messages that staff publish through Pluto.
 
@@ -331,7 +332,7 @@ Pluto then deletes:
 - Activity log entries about you, and your name in entries about what you did.
 - Counted violations, notes on which messages AutoMod acted on, profile-filter findings, counting scores and verification data.
 - Your name in the list of tasks and in a running lockdown.
-- Pluto's posts about you in channels, such as copies of your deleted messages.
+- Pluto's posts about you in channels, such as copies of your deleted messages. If Pluto cannot see a channel at that time, it deletes its posts there as soon as it can see the channel again, within about 90 days.
 
 Warnings, timeouts, kicks and bans are kept permanently (see section 6), and warnings given by AutoMod still count afterwards (see section 14). The same applies to activity log entries and posts that only record a punishment. If you are a moderator, your name also stays in the punishments you gave or lifted.
 
@@ -361,7 +362,7 @@ Some information may remain in:
 
 - Records of warnings, timeouts, kicks and bans.
 - Messages you wrote in community channels.
-- Pluto's posts that cannot be matched to you or that Pluto is not allowed to delete, and its notes about them.
+- Pluto's posts that cannot be matched to you, that Pluto is not allowed to delete or that are in channels it can no longer see, and its notes about them.
 - IDs stored in community settings.
 - References to the member inside other people's messages or staff-written reasons.
 - Root's own systems.
@@ -416,7 +417,7 @@ This Privacy Policy may be updated when Pluto's features, data processing or pri
 
 Important updates will be announced in Pluto's update logs inside the app, which community staff can see. Every member can read the current version of this policy in Pluto.
 
-This policy describes Pluto version 0.1.36. Older versions may have different privacy and data-retention behavior.
+This policy describes Pluto version 1.0.0. Older versions may have different privacy and data-retention behavior.
 
 **Policy URL:** https://github.com/Walz007/pluto-privacy
 
